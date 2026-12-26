@@ -1,0 +1,277 @@
+{
+  "settings": {
+    "account": {
+      "description": "Account label from ai-usagebar. Empty uses the default account. Only applies to a fixed provider.",
+      "label": "Named account"
+    },
+    "auto_providers": {
+      "description": "Provider IDs or provider@account. Empty includes all usable accounts. Automatic mode only.",
+      "label": "Account filter"
+    },
+    "endpoints_file": {
+      "description": "Optional JSON file listing self-hosted/local inference endpoints (OpenAI /v1/models, Ollama, or discovery JSON). Hidden when absent.",
+      "label": "Local endpoints file"
+    },
+    "panel_view": {
+      "description": "Open all accounts or the clicked account. A single account opens directly.",
+      "label": "On click",
+      "option": {
+        "overview": "All accounts",
+        "provider": "Clicked account"
+      }
+    },
+    "prime_agy_gemini_model": {
+      "description": "Optional model ID passed to `agy --model` when priming Antigravity Gemini. Empty uses agy's default.",
+      "label": "Prime model: Antigravity Gemini"
+    },
+    "prime_agy_third_party_model": {
+      "description": "Model ID passed to `agy --model` when priming Antigravity third-party models (required for 3P priming).",
+      "label": "Prime model: Antigravity 3P"
+    },
+    "prime_claude_model": {
+      "description": "Optional model ID passed to `claude --model` when priming Claude. Empty uses Claude's default.",
+      "label": "Prime model: Claude"
+    },
+    "prime_codex_model": {
+      "description": "Optional model ID passed to `codex exec -m` when priming Codex. Empty uses Codex's default.",
+      "label": "Prime model: Codex"
+    },
+    "prime_max_weekly_pct": {
+      "description": "Refuse to prime a provider's 5h window when its weekly or monthly usage is at or above this percentage.",
+      "label": "Prime safety cap (%)"
+    },
+    "prime_opencode_model": {
+      "description": "Optional provider/model passed to `opencode run --model` when priming OpenCode Go.",
+      "label": "Prime model: OpenCode Go"
+    },
+    "prime_targets": {
+      "description": "Targets eligible when running `prime` without arguments (IPC or Prime idle button).",
+      "label": "Default prime targets"
+    },
+    "provider_limit": {
+      "description": "Show up to this many accounts in the bar in your chosen order. +N counts the rest.",
+      "label": "Accounts in the bar"
+    },
+    "quota_window": {
+      "description": "Use the report default or a specific window. An exhausted quota always takes priority.",
+      "label": "Quota window",
+      "option": {
+        "auto": "Report default",
+        "session": "Short window",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      }
+    },
+    "refresh_minutes": {
+      "description": "Interval between usage requests. Countdowns update locally.",
+      "label": "Refresh every (minutes)"
+    },
+    "show_local_endpoints": {
+      "description": "Show a compact local-inference status indicator in the bar when local endpoints are configured.",
+      "label": "Show local endpoints in bar"
+    },
+    "show_priorities": {
+      "description": "Query ai-usagebar priorities and compute smart recommendations. The CLI stores local quota history while enabled.",
+      "label": "Smart recommendations"
+    },
+    "sleep_end_hour": {
+      "description": "Local hour (0-23) when your active day starts, used for waking-hours quota pacing.",
+      "label": "Active day starts (hour)"
+    },
+    "sleep_start_hour": {
+      "description": "Local hour (0-23) when sleep/off-hours begin, discounted from quota pacing. Equal to start disables sleep weighting.",
+      "label": "Sleep starts (hour)"
+    },
+    "usage_display": {
+      "description": "Used or remaining quota. Colors still indicate consumption; monetary amounts stay unchanged.",
+      "label": "Quota reading",
+      "option": {
+        "remaining": "Remaining",
+        "used": "Used"
+      }
+    },
+    "vendor": {
+      "description": "Automatic ranks accounts by severity and usage. Choose a provider to follow its default or named account.",
+      "label": "Provider",
+      "option": {
+        "anthropic": "Claude",
+        "anthropic_api": "Anthropic API",
+        "antigravity": "Antigravity",
+        "auto": "Automatic",
+        "cline": "Cline",
+        "commandcode": "Command Code",
+        "copilot": "GitHub Copilot",
+        "cursor": "Cursor",
+        "deepinfra": "DeepInfra",
+        "deeprelay": "DeepRelay",
+        "deepseek": "DeepSeek",
+        "devin": "Devin",
+        "droid": "Droid",
+        "grok": "Grok",
+        "grokbot": "Grok Bot",
+        "kilo": "Kilo",
+        "kimi": "Kimi",
+        "kiro": "Kiro",
+        "lyceum": "Lyceum",
+        "minimax": "MiniMax",
+        "mistral": "Mistral",
+        "modelstudio": "Model Studio",
+        "moonshot": "Moonshot",
+        "muse_code": "Muse Code",
+        "nous": "Nous Research",
+        "novita": "Novita",
+        "ollama": "Ollama Cloud",
+        "openai": "Codex",
+        "opencode_go": "OpenCode Go",
+        "openrouter": "OpenRouter",
+        "orcarouter": "OrcaRouter",
+        "supergrok": "SuperGrok",
+        "synthetic": "Synthetic",
+        "zai": "Z.AI"
+      }
+    },
+    "visualization": {
+      "description": "Icon + ring fits all providers cleanly in the bar. Hover shows exact readings and reset countdowns.",
+      "label": "Bar layout",
+      "option": {
+        "rings": "Icons + rings (compact)",
+        "none": "Icon + reading",
+        "gauge": "With meters",
+        "named": "With names"
+      }
+    }
+  },
+  "ui": {
+    "account_count": "Accounts: {count}",
+    "account_details": "View {account} details",
+    "back_to_usage": "Back to usage",
+    "close": "Close",
+    "copy_summary": "Copy usage summary",
+    "details": "Details",
+    "diagnostics_antigravity_auth": "Run agy -p /quota first. If quota works, check local-server integration; otherwise check your Antigravity login.",
+    "diagnostics_check_cli": "Check this provider and account in ai-usagebar for more details, then refresh usage.",
+    "diagnostics_configure": "Configure this provider's credentials for ai-usagebar, then refresh status and usage.",
+    "diagnostics_disabled": "Disabled providers ({count})",
+    "diagnostics_enabled": "Other enabled providers ({count})",
+    "diagnostics_local_app": "If Antigravity is closed, open it so its local server can run, then refresh usage. No API key is required.",
+    "diagnostics_login": "Check this account's credentials and access with the provider, then refresh usage.",
+    "diagnostics_no_problems": "No failures in the available CLI reports.",
+    "diagnostics_no_usage": "Current usage is unavailable.",
+    "diagnostics_old_usage": "The displayed usage is an old reading.",
+    "diagnostics_recheck": "Refresh usage to check whether this earlier problem persists.",
+    "diagnostics_refresh_status": "Refresh status",
+    "diagnostics_refresh_usage": "Refresh usage",
+    "diagnostics_retry": "Wait a moment, then refresh usage.",
+    "diagnostics_update_cli": "Update ai-usagebar, then refresh usage to retry reading this report.",
+    "diagnostics_usage_status": "Usage report unavailable",
+    "pace_even": "on track",
+    "pace_ahead": "{points}pts ahead",
+    "pace_behind": "{points}pts behind",
+    "elapsed": "{percent}% of the window elapsed",
+    "empty_hint": "Configure a provider in ai-usagebar, then refresh. Diagnostics explains unavailable accounts.",
+    "error": {
+      "failed": "Could not read usage",
+      "failed_hint": "ai-usagebar exited with an error.",
+      "no_data": "No usage reported",
+      "no_data_hint": "ai-usagebar ran but reported no usage. Check the providers in `~/.config/ai-usagebar/config.toml`.",
+      "not_installed": "ai-usagebar is not installed",
+      "not_installed_hint": "The CLI is not on PATH. Install it, then try again.",
+      "spawn_failed": "Could not start ai-usagebar",
+      "spawn_failed_hint": "The process never started. Try again in a moment.",
+      "timed_out": "ai-usagebar did not answer",
+      "timed_out_hint": "The read took too long. A provider may be answering slowly.",
+      "too_large": "Usage report is too large",
+      "too_large_hint": "The CLI report exceeded display limits. The last reading is preserved; reduce the report size or check the CLI output, then retry."
+    },
+    "hidden_label": "Not shown",
+    "hidden_value": "{count} more, click to open the panel",
+    "install": "Install page",
+    "last_reading": "Last reading, {minutes} min ago",
+    "last_reading_now": "Last reading, moments ago",
+    "local_endpoints": "Local Inference",
+    "local_offline": "offline",
+    "local_serving": "serving",
+    "local_stopped": "stopped",
+    "loading": "Loading…",
+    "move_down": "Move down",
+    "move_up": "Move up",
+    "order_custom": "My order",
+    "order_smart": "Smart order",
+    "prime_all_idle": "Prime idle",
+    "prime_running": "Priming…",
+    "prime_start": "Start 5h",
+    "prime_tooltip": "Send a minimal safe prompt (no tools) to start this 5-hour rolling window",
+    "use_now": "Use now",
+    "monthly": "Monthly",
+    "more_actions": "More actions",
+    "more_statuses": "{count} more status alerts",
+    "more_windows": "+{count} more windows in details",
+    "next_account": "Next account",
+    "next_page": "Next accounts",
+    "no_matching_providers": "No matching providers",
+    "no_usage": "No usage reported",
+    "not_configured": "`{vendor}` is not configured in ai-usagebar",
+    "now": "now",
+    "open_dashboard": "Open dashboard",
+    "overview": "All accounts",
+    "plan_changed": "The plan changed; readings taken under the previous one were dropped.",
+    "previous_account": "Previous account",
+    "previous_page": "Previous accounts",
+    "priorities": "Priorities",
+    "priorities_no_history": "Recent history is unavailable. Estimates use the window average.",
+    "priorities_unavailable": "This report has no priorities. Refresh, or use ai-usagebar 1.46 or newer.",
+    "priority_expired": "Reset time passed. Refresh to confirm the next window.",
+    "priority_not_reported": "No priority estimate for this account.",
+    "priority_recommended": "Suggested",
+    "priority_remaining": "{percent}% remaining",
+    "priority_scope_account": "Account priorities",
+    "priority_session_blocked": "Session quota exhausted. Check its reset in Usage.",
+    "priority_status": {
+      "blocked": "Weekly quota exhausted",
+      "on_track": "On track",
+      "priority": "Priority",
+      "unavailable": "Usage unavailable",
+      "unknown": "Not enough data to estimate"
+    },
+    "priority_unused": "{percent}% projected unused at reset",
+    "provider_setup": "Diagnostics",
+    "quota_exhausted": "Quota exhausted",
+    "quota_reset": "Renews in {time}",
+    "refresh": "Refresh now",
+    "refresh_queued": "Refresh queued",
+    "refreshing": "Refreshing usage",
+    "regenerates_at": "Regenerates {amount} at {time}",
+    "regenerates_in": "Regenerates {amount} in {time}",
+    "remaining": "Remaining",
+    "reset": "Reset",
+    "retry": "Try again",
+    "session": "Session",
+    "settings": "Plugin settings",
+    "setup_credentials_found": "Credentials found",
+    "setup_disabled": "Disabled in ai-usagebar",
+    "setup_empty": "No providers reported",
+    "setup_hint": "Check reported failures and local provider configuration.",
+    "setup_loading": "Reading providers…",
+    "setup_no_credential": "No credential required",
+    "setup_notifications": "The CLI manages alerts. To turn them off, set enabled = false under [notifications] in its config.toml.",
+    "setup_required": "Setup required",
+    "setup_unavailable": "Provider status unavailable",
+    "severity": {
+      "critical": "critical",
+      "high": "high"
+    },
+    "stale": "stale",
+    "stale_hint": "showing last known data",
+    "time_remaining": "{percent}% of the window remaining",
+    "title": "AI Usage",
+    "tooltip_more": "Click the widget for details.",
+    "unavailable": "Unavailable",
+    "updated": "Updated",
+    "updated_ago": "Updated {minutes} min ago",
+    "updated_now": "Updated just now",
+    "used": "Used",
+    "waiting": "Waiting for usage data",
+    "weekly": "Weekly",
+    "window_unavailable": "This window is not reported"
+  }
+}

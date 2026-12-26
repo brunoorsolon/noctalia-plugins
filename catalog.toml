@@ -59,3 +59,18 @@ deprecated = false
 plugin_api = 24
 tags = ["hyprland", "desktop", "widget", "panel", "service"]
 dependencies = ["hyprctl", "socat"]
+
+[[plugin]]
+id = "magus/ai-usage"
+name = "AI Usage"
+version = "0.1.0"
+updated_at = 1798323600
+added_at = 1798323600
+author = "magus"
+license = "MIT"
+icon = "brain"
+description = "Compact multi-provider AI plan usage with custom ordering, smart recommendations, safe 5h window priming, and optional local inference status."
+deprecated = false
+plugin_api = 43
+tags = ["bar", "panel", "ai", "indicator", "utility"]
+dependencies = ["ai-usagebar", "xdg-open"]

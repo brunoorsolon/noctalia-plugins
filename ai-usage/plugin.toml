@@ -1,0 +1,260 @@
+id = "magus/ai-usage"
+name = "AI Usage"
+version = "0.1.0"
+plugin_api = 43
+author = "magus"
+license = "MIT"
+icon = "brain"
+description = "Compact multi-provider AI plan usage with custom ordering, smart recommendations, safe 5h window priming, and optional local inference status."
+tags = ["bar", "panel", "ai", "indicator", "utility"]
+dependencies = ["ai-usagebar", "xdg-open"]
+
+[[setting]]
+key = "refresh_minutes"
+advanced = true
+type = "int"
+label_key = "settings.refresh_minutes.label"
+description_key = "settings.refresh_minutes.description"
+default = 5
+min = 1
+max = 120
+
+[[setting]]
+key = "usage_display"
+type = "select"
+label_key = "settings.usage_display.label"
+description_key = "settings.usage_display.description"
+default = "used"
+options = [
+  { value = "used", label_key = "settings.usage_display.option.used" },
+  { value = "remaining", label_key = "settings.usage_display.option.remaining" },
+]
+
+[[setting]]
+key = "show_priorities"
+type = "bool"
+label_key = "settings.show_priorities.label"
+description_key = "settings.show_priorities.description"
+default = true
+
+[[setting]]
+key = "sleep_start_hour"
+advanced = true
+type = "int"
+label_key = "settings.sleep_start_hour.label"
+description_key = "settings.sleep_start_hour.description"
+default = 0
+min = 0
+max = 23
+
+[[setting]]
+key = "sleep_end_hour"
+advanced = true
+type = "int"
+label_key = "settings.sleep_end_hour.label"
+description_key = "settings.sleep_end_hour.description"
+default = 8
+min = 0
+max = 23
+
+[[setting]]
+key = "prime_max_weekly_pct"
+advanced = true
+type = "int"
+label_key = "settings.prime_max_weekly_pct.label"
+description_key = "settings.prime_max_weekly_pct.description"
+default = 95
+min = 50
+max = 100
+
+[[setting]]
+key = "prime_targets"
+advanced = true
+type = "string_list"
+label_key = "settings.prime_targets.label"
+description_key = "settings.prime_targets.description"
+default = ["anthropic", "antigravity:gemini", "antigravity:third_party", "opencode-go"]
+
+[[setting]]
+key = "prime_claude_model"
+advanced = true
+type = "string"
+label_key = "settings.prime_claude_model.label"
+description_key = "settings.prime_claude_model.description"
+default = ""
+
+[[setting]]
+key = "prime_agy_gemini_model"
+advanced = true
+type = "string"
+label_key = "settings.prime_agy_gemini_model.label"
+description_key = "settings.prime_agy_gemini_model.description"
+default = ""
+
+[[setting]]
+key = "prime_agy_third_party_model"
+advanced = true
+type = "string"
+label_key = "settings.prime_agy_third_party_model.label"
+description_key = "settings.prime_agy_third_party_model.description"
+default = ""
+
+[[setting]]
+key = "prime_opencode_model"
+advanced = true
+type = "string"
+label_key = "settings.prime_opencode_model.label"
+description_key = "settings.prime_opencode_model.description"
+default = ""
+
+[[setting]]
+key = "prime_codex_model"
+advanced = true
+type = "string"
+label_key = "settings.prime_codex_model.label"
+description_key = "settings.prime_codex_model.description"
+default = ""
+
+[[setting]]
+key = "endpoints_file"
+advanced = true
+type = "string"
+label_key = "settings.endpoints_file.label"
+description_key = "settings.endpoints_file.description"
+default = "~/.config/noctalia/ai-usage-endpoints.json"
+
+[[service]]
+id = "poller"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+  [widget.actions]
+  right = "plugin magus/ai-usage:poller all refresh"
+
+[[widget.setting]]
+key = "vendor"
+type = "select"
+label_key = "settings.vendor.label"
+description_key = "settings.vendor.description"
+default = "auto"
+options = [
+  { value = "auto", label_key = "settings.vendor.option.auto" },
+  { value = "anthropic", label_key = "settings.vendor.option.anthropic" },
+  { value = "openai", label_key = "settings.vendor.option.openai" },
+  { value = "anthropic_api", label_key = "settings.vendor.option.anthropic_api" },
+  { value = "zai", label_key = "settings.vendor.option.zai" },
+  { value = "openrouter", label_key = "settings.vendor.option.openrouter" },
+  { value = "deepseek", label_key = "settings.vendor.option.deepseek" },
+  { value = "kimi", label_key = "settings.vendor.option.kimi" },
+  { value = "kilo", label_key = "settings.vendor.option.kilo" },
+  { value = "novita", label_key = "settings.vendor.option.novita" },
+  { value = "moonshot", label_key = "settings.vendor.option.moonshot" },
+  { value = "grok", label_key = "settings.vendor.option.grok" },
+  { value = "supergrok", label_key = "settings.vendor.option.supergrok" },
+  { value = "antigravity", label_key = "settings.vendor.option.antigravity" },
+  { value = "cursor", label_key = "settings.vendor.option.cursor" },
+  { value = "minimax", label_key = "settings.vendor.option.minimax" },
+  { value = "kiro", label_key = "settings.vendor.option.kiro" },
+  { value = "nous", label_key = "settings.vendor.option.nous" },
+  { value = "opencode-go", label_key = "settings.vendor.option.opencode_go" },
+  { value = "commandcode", label_key = "settings.vendor.option.commandcode" },
+  { value = "copilot", label_key = "settings.vendor.option.copilot" },
+  { value = "deepinfra", label_key = "settings.vendor.option.deepinfra" },
+  { value = "grokbot", label_key = "settings.vendor.option.grokbot" },
+  { value = "ollama", label_key = "settings.vendor.option.ollama" },
+  { value = "orcarouter", label_key = "settings.vendor.option.orcarouter" },
+  { value = "modelstudio", label_key = "settings.vendor.option.modelstudio" },
+  { value = "lyceum", label_key = "settings.vendor.option.lyceum" },
+  { value = "devin", label_key = "settings.vendor.option.devin" },
+  { value = "cline", label_key = "settings.vendor.option.cline" },
+  { value = "muse-code", label_key = "settings.vendor.option.muse_code" },
+  { value = "synthetic", label_key = "settings.vendor.option.synthetic" },
+  { value = "droid", label_key = "settings.vendor.option.droid" },
+  { value = "deeprelay", label_key = "settings.vendor.option.deeprelay" },
+  { value = "mistral", label_key = "settings.vendor.option.mistral" },
+]
+
+[[widget.setting]]
+key = "provider_limit"
+visible_when = { key = "vendor", values = ["auto"] }
+type = "int"
+label_key = "settings.provider_limit.label"
+description_key = "settings.provider_limit.description"
+default = 6
+min = 1
+max = 8
+
+[[widget.setting]]
+key = "quota_window"
+type = "select"
+label_key = "settings.quota_window.label"
+description_key = "settings.quota_window.description"
+default = "auto"
+options = [
+  { value = "auto", label_key = "settings.quota_window.option.auto" },
+  { value = "session", label_key = "settings.quota_window.option.session" },
+  { value = "weekly", label_key = "settings.quota_window.option.weekly" },
+  { value = "monthly", label_key = "settings.quota_window.option.monthly" },
+]
+
+[[widget.setting]]
+key = "visualization"
+type = "select"
+label_key = "settings.visualization.label"
+description_key = "settings.visualization.description"
+default = "rings"
+options = [
+  { value = "rings", label_key = "settings.visualization.option.rings" },
+  { value = "none", label_key = "settings.visualization.option.none" },
+  { value = "gauge", label_key = "settings.visualization.option.gauge" },
+  { value = "named", label_key = "settings.visualization.option.named" },
+]
+
+[[widget.setting]]
+key = "show_local_endpoints"
+type = "bool"
+label_key = "settings.show_local_endpoints.label"
+description_key = "settings.show_local_endpoints.description"
+default = true
+
+[[widget.setting]]
+key = "panel_view"
+type = "select"
+label_key = "settings.panel_view.label"
+description_key = "settings.panel_view.description"
+default = "overview"
+options = [
+  { value = "overview", label_key = "settings.panel_view.option.overview" },
+  { value = "provider", label_key = "settings.panel_view.option.provider" },
+]
+
+[[widget.setting]]
+key = "account"
+advanced = true
+type = "string"
+label_key = "settings.account.label"
+description_key = "settings.account.description"
+default = ""
+
+[[widget.setting]]
+key = "auto_providers"
+advanced = true
+visible_when = { key = "vendor", values = ["auto"] }
+type = "string_list"
+label_key = "settings.auto_providers.label"
+description_key = "settings.auto_providers.description"
+default = []
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 460
+height = "content"
+max_height = 660
+placement = "attached"
+position = "auto"
+open_near_click = true
+dismiss_on_outside_click = true
+capture_keys = ["escape", "r", "up", "down", "left", "right", "return", "o"]
