@@ -63,8 +63,8 @@ dependencies = ["hyprctl", "socat"]
 [[plugin]]
 id = "magus/ai-usage"
 name = "AI Usage"
-version = "0.1.0"
-updated_at = 1798323600
+version = "0.1.1"
+updated_at = 1798659482
 added_at = 1798323600
 author = "magus"
 license = "MIT"

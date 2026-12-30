@@ -87,7 +87,7 @@ local function barQuotaEntry(entry)
     for key, value in pairs(entry) do visible[key] = value end
     visible.metrics = {}
     for _, metric in ipairs(type(entry.metrics) == "table" and entry.metrics or {}) do
-        if type(metric) == "table" and metric.model_pool ~= true then
+        if type(metric) == "table" and metric.model_pool ~= true and metric.label == "Gemini" then
             visible.metrics[#visible.metrics + 1] = metric
         end
     end
@@ -362,7 +362,7 @@ local function tooltipSummary(allOrdered)
             rows[#rows + 1] = { key = title, value = summary }
         else
             local m = capsuleMetric(entry)
-            local text = m ~= nil and formatMetric(m) or (shared.balanceText(entry) or noctalia.tr("ui.no_usage"))
+            local text = m ~= nil and formatMetric(m) or (shared.balanceText(clean) or noctalia.tr("ui.no_usage"))
             rows[#rows + 1] = { key = title, value = text }
         end
     end
